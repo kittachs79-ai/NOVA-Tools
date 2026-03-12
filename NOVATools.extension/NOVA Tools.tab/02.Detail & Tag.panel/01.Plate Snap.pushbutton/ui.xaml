@@ -1,0 +1,233 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NOVA Design"
+        Width="340"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F8F9FA">
+
+    <Window.Resources>
+        <!-- ========== NOVA Soft Palette ========== -->
+        <Color x:Key="Slate">#6B7F99</Color>
+        <Color x:Key="SlateLight">#8FA3BA</Color>
+        <Color x:Key="Ice">#E9EFF5</Color>
+        <Color x:Key="Fog">#F7F9FB</Color>
+        <Color x:Key="Silver">#E4E9EE</Color>
+        <Color x:Key="Pebble">#B0BCCA</Color>
+        <Color x:Key="TextMain">#3D4F63</Color>
+        <Color x:Key="TextSoft">#8999AB</Color>
+
+        <SolidColorBrush x:Key="SlateBrush"    Color="{StaticResource Slate}"/>
+        <SolidColorBrush x:Key="IceBrush"      Color="{StaticResource Ice}"/>
+        <SolidColorBrush x:Key="FogBrush"      Color="{StaticResource Fog}"/>
+        <SolidColorBrush x:Key="SilverBrush"   Color="{StaticResource Silver}"/>
+        <SolidColorBrush x:Key="PebbleBrush"   Color="{StaticResource Pebble}"/>
+        <SolidColorBrush x:Key="TextMainBrush" Color="{StaticResource TextMain}"/>
+        <SolidColorBrush x:Key="TextSoftBrush" Color="{StaticResource TextSoft}"/>
+
+        <!-- ── Section Label ── -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSoftBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,3"/>
+        </Style>
+
+        <!-- ── Button Base ── -->
+        <Style x:Key="BtnBase" TargetType="Button">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- ── White Button ── -->
+        <Style x:Key="WhiteBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="4"
+                                Background="White"
+                                BorderBrush="#CCCCCC"
+                                BorderThickness="1"
+                                Padding="8,0" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F0F0F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── NOVA Blue Button ── -->
+        <Style x:Key="NovaBlueBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="4"
+                                Background="#005FB8"
+                                BorderBrush="#004C99"
+                                BorderThickness="1"
+                                Padding="8,0" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#004C99"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── NOVA ComboBox ── -->
+        <Style x:Key="NovaCombo" TargetType="ComboBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- ===================== MAIN ===================== -->
+    <StackPanel Margin="12,10,12,10">
+
+        <!-- ===== Header ===== -->
+        <TextBlock Text="Plate Snap"
+                   FontSize="14" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextMainBrush}"
+                   Margin="0,0,0,1"/>
+        <TextBlock Text="Auto-place embed plates at beam ends"
+                   FontSize="9"
+                   Foreground="{StaticResource TextSoftBrush}"
+                   Margin="0,0,0,8"/>
+
+        <!-- ===== Plate Family Selection ===== -->
+        <Border Background="White" CornerRadius="4"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="10,8" Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Text="PLATE FAMILY (Generic Model)"
+                           Style="{StaticResource SectionLabel}"/>
+                <ComboBox x:Name="cmb_plate_family"
+                          Style="{StaticResource NovaCombo}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Selected Beams Display ===== -->
+        <Border Background="White" CornerRadius="4"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="10,8" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="SELECTED BEAMS"
+                           Style="{StaticResource SectionLabel}"
+                           Margin="0,0,0,4"/>
+
+                <!-- ── Header Row ── -->
+                <Grid Grid.Row="1" Margin="4,0,4,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="BEAM NAME"
+                               FontSize="8" FontWeight="Bold"
+                               Foreground="{StaticResource PebbleBrush}"/>
+                    <TextBlock Grid.Column="1"
+                               Text="START"
+                               FontSize="8" FontWeight="Bold"
+                               Foreground="{StaticResource PebbleBrush}"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="2"
+                               Text="END"
+                               FontSize="8" FontWeight="Bold"
+                               Foreground="{StaticResource PebbleBrush}"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                </Grid>
+
+                <Border Grid.Row="2"
+                        Background="{StaticResource FogBrush}"
+                        CornerRadius="3"
+                        BorderBrush="{StaticResource SilverBrush}"
+                        BorderThickness="1"
+                        Padding="0"
+                        MinHeight="60"
+                        MaxHeight="200">
+                    <ListBox x:Name="lst_beams"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="4,3,4,3"/>
+                                <Setter Property="IsHitTestVisible" Value="False"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ===== Status Bar ===== -->
+        <TextBlock x:Name="txt_status"
+                   Text=""
+                   FontSize="10"
+                   Foreground="{StaticResource TextSoftBrush}"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,6"/>
+
+        <!-- ===== Action Buttons ===== -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="Select Beams"
+                    Style="{StaticResource WhiteBtn}"
+                    Click="btn_select_click"/>
+
+            <Button Grid.Column="2"
+                    Content="Apply Plates"
+                    Style="{StaticResource NovaBlueBtn}"
+                    Click="btn_apply_click"/>
+
+            <Button Grid.Column="4"
+                    Content="Reset"
+                    Style="{StaticResource WhiteBtn}"
+                    Click="btn_reset_click"/>
+
+            <Button Grid.Column="6"
+                    Content="Close"
+                    Style="{StaticResource WhiteBtn}"
+                    Click="btn_close_click"/>
+        </Grid>
+    </StackPanel>
+</Window>

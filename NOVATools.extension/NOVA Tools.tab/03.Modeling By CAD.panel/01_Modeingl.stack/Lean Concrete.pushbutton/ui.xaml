@@ -1,0 +1,313 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NOVA Design"
+        Width="420"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F8F9FA">
+
+    <Window.Resources>
+        <!-- ========== NOVA Soft Palette ========== -->
+        <Color x:Key="Ice">#E9EFF5</Color>
+        <Color x:Key="Fog">#F7F9FB</Color>
+        <Color x:Key="Silver">#E4E9EE</Color>
+        <Color x:Key="Pebble">#B0BCCA</Color>
+        <Color x:Key="TextMain">#3D4F63</Color>
+        <Color x:Key="TextSoft">#8999AB</Color>
+        <Color x:Key="ApplyBlue">#0078D7</Color>
+        <Color x:Key="ApplyBlueHover">#005FB8</Color>
+        <Color x:Key="SubtleBorder">#D8DEE4</Color>
+
+        <SolidColorBrush x:Key="IceBrush"        Color="{StaticResource Ice}"/>
+        <SolidColorBrush x:Key="SilverBrush"     Color="{StaticResource Silver}"/>
+        <SolidColorBrush x:Key="PebbleBrush"     Color="{StaticResource Pebble}"/>
+        <SolidColorBrush x:Key="TextMainBrush"   Color="{StaticResource TextMain}"/>
+        <SolidColorBrush x:Key="TextSoftBrush"   Color="{StaticResource TextSoft}"/>
+        <SolidColorBrush x:Key="FogBrush"        Color="{StaticResource Fog}"/>
+
+        <!-- ── Section Label ── -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSoftBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <!-- ── Button Base ── -->
+        <Style x:Key="BtnBase" TargetType="Button">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- Apply (deep blue — primary CTA) -->
+        <Style x:Key="ApplyBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="5"
+                                Padding="8,0" SnapsToDevicePixels="True">
+                            <Border.Background>
+                                <SolidColorBrush Color="{StaticResource ApplyBlue}"/>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background">
+                                    <Setter.Value>
+                                        <SolidColorBrush Color="{StaticResource ApplyBlueHover}"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- White button (Close / Reset — subtle border) -->
+        <Style x:Key="WhiteBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="{StaticResource TextSoftBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="5"
+                                Background="White"
+                                BorderThickness="1"
+                                Padding="8,0" SnapsToDevicePixels="True">
+                            <Border.BorderBrush>
+                                <SolidColorBrush Color="{StaticResource SubtleBorder}"/>
+                            </Border.BorderBrush>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background"
+                                        Value="{StaticResource IceBrush}"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource TextMainBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Nova TextBox ── -->
+        <Style x:Key="NovaTextBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{StaticResource SilverBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style x:Key="InputLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="UnitLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSoftBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- ===================== MAIN ===================== -->
+    <StackPanel Margin="14,10,14,10">
+
+        <!-- ===== Header ===== -->
+        <TextBlock Text="Auto Lean"
+                   FontSize="15" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextMainBrush}"
+                   Margin="0,0,0,1"/>
+        <TextBlock Text="Generate Lean Concrete &amp; Sand Bedding under foundations"
+                   FontSize="10"
+                   Foreground="{StaticResource TextSoftBrush}"
+                   Margin="0,0,0,8"/>
+
+        <!-- ===== Parameters ===== -->
+        <Border Background="White" CornerRadius="6"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="10,7" Margin="0,0,0,5">
+            <StackPanel>
+                <TextBlock Text="PARAMETERS" Style="{StaticResource SectionLabel}"/>
+
+                <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="65"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Offset from Edge"
+                               Style="{StaticResource InputLabel}"/>
+                    <TextBox x:Name="txt_offset" Grid.Column="1"
+                             Text="15" Style="{StaticResource NovaTextBox}"
+                             HorizontalContentAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="cm"
+                               Style="{StaticResource UnitLabel}"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="65"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Lean Concrete Thickness"
+                               Style="{StaticResource InputLabel}"/>
+                    <TextBox x:Name="txt_lean_thickness" Grid.Column="1"
+                             Text="5" Style="{StaticResource NovaTextBox}"
+                             HorizontalContentAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="cm"
+                               Style="{StaticResource UnitLabel}"/>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="65"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Sand Bedding Thickness"
+                               Style="{StaticResource InputLabel}"/>
+                    <TextBox x:Name="txt_sand_thickness" Grid.Column="1"
+                             Text="10" Style="{StaticResource NovaTextBox}"
+                             HorizontalContentAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="cm"
+                               Style="{StaticResource UnitLabel}"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Options ===== -->
+        <Border Background="White" CornerRadius="6"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="10,7" Margin="0,0,0,5">
+            <StackPanel>
+                <TextBlock Text="OPTIONS" Style="{StaticResource SectionLabel}"/>
+                <CheckBox x:Name="chk_lean" Content="  Generate Lean Concrete"
+                          FontSize="11" FontWeight="Medium"
+                          Foreground="{StaticResource TextMainBrush}"
+                          IsChecked="True" Margin="0,0,0,3"/>
+                <CheckBox x:Name="chk_sand" Content="  Generate Sand Bedding"
+                          FontSize="11" FontWeight="Medium"
+                          Foreground="{StaticResource TextMainBrush}"
+                          IsChecked="True" Margin="0,0,0,3"/>
+                <CheckBox x:Name="chk_color" Content="  Apply Visual Overrides"
+                          FontSize="11" FontWeight="Medium"
+                          Foreground="{StaticResource TextMainBrush}"
+                          IsChecked="True"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Buttons: Close | Reset | Apply ===== -->
+        <Grid Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Close"
+                    Style="{StaticResource WhiteBtn}"
+                    Click="btn_close_click"/>
+            <Button Grid.Column="2" Content="Reset"
+                    Style="{StaticResource WhiteBtn}"
+                    Click="btn_reset_click"/>
+            <Button Grid.Column="4" Content="▶  Apply"
+                    Style="{StaticResource ApplyBtn}"
+                    FontSize="12" FontWeight="SemiBold"
+                    Click="btn_apply_click"/>
+        </Grid>
+
+        <!-- ===== Summary (hidden by default) ===== -->
+        <Border x:Name="pnl_summary" Background="{StaticResource FogBrush}"
+                CornerRadius="6"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="10,7" Margin="0,6,0,0"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="PROCESSING SUMMARY" Style="{StaticResource SectionLabel}"
+                           HorizontalAlignment="Center" Margin="0,0,0,6"/>
+
+                <!-- 4-column stats grid -->
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Processed -->
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                        <TextBlock x:Name="txt_stat_processed" Text="0"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#0078D7"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Processed" FontSize="10"
+                                   Foreground="#8999AB"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Lean -->
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                        <TextBlock x:Name="txt_stat_lean" Text="0"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#3D4F63"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Lean" FontSize="10"
+                                   Foreground="#8999AB"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Sand -->
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                        <TextBlock x:Name="txt_stat_sand" Text="0"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#B0BCCA"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Sand" FontSize="10"
+                                   Foreground="#8999AB"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Cleared -->
+                    <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                        <TextBlock x:Name="txt_stat_cleared" Text="0"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#B0BCCA"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Cleared" FontSize="10"
+                                   Foreground="#8999AB"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Error/status line (hidden when empty) -->
+                <TextBlock x:Name="txt_summary"
+                           FontSize="10" TextWrapping="Wrap"
+                           Foreground="{StaticResource TextSoftBrush}"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

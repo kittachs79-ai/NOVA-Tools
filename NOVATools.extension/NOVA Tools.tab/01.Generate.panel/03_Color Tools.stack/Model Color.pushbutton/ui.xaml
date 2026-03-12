@@ -1,0 +1,339 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Generate Color"
+        Width="480"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F8F9FA">
+
+    <Window.Resources>
+        <!-- ========== NOVA Soft Pantone ========== -->
+        <Color x:Key="Slate">#6B7F99</Color>
+        <Color x:Key="SlateLight">#8FA3BA</Color>
+        <Color x:Key="Ice">#E9EFF5</Color>
+        <Color x:Key="Fog">#F7F9FB</Color>
+        <Color x:Key="Silver">#E4E9EE</Color>
+        <Color x:Key="Pebble">#B0BCCA</Color>
+        <Color x:Key="TextMain">#3D4F63</Color>
+        <Color x:Key="TextSoft">#8999AB</Color>
+        <Color x:Key="AccentBlue">#4A7FBF</Color>
+        <Color x:Key="AccentBlueHover">#5D93D1</Color>
+        <Color x:Key="AccentSoftBlue">#8FAFC4</Color>
+        <Color x:Key="AccentSoftBlueHover">#7BA0B8</Color>
+
+        <SolidColorBrush x:Key="SlateBrush"      Color="{StaticResource Slate}"/>
+        <SolidColorBrush x:Key="SlateLightBrush" Color="{StaticResource SlateLight}"/>
+        <SolidColorBrush x:Key="IceBrush"        Color="{StaticResource Ice}"/>
+        <SolidColorBrush x:Key="FogBrush"        Color="{StaticResource Fog}"/>
+        <SolidColorBrush x:Key="SilverBrush"     Color="{StaticResource Silver}"/>
+        <SolidColorBrush x:Key="PebbleBrush"     Color="{StaticResource Pebble}"/>
+        <SolidColorBrush x:Key="TextMainBrush"   Color="{StaticResource TextMain}"/>
+        <SolidColorBrush x:Key="TextSoftBrush"   Color="{StaticResource TextSoft}"/>
+        <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlue}"/>
+
+        <!-- ── Category RadioButton (pill style) ── -->
+        <Style x:Key="CatRadio" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" CornerRadius="6"
+                                Padding="12,6"
+                                Background="White"
+                                BorderBrush="{StaticResource SilverBrush}"
+                                BorderThickness="1"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="cp"
+                                              HorizontalAlignment="Center"
+                                              TextBlock.Foreground="{StaticResource TextSoftBrush}"
+                                              TextBlock.FontWeight="Medium"
+                                              TextBlock.FontSize="12"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource SlateBrush}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource SlateBrush}"/>
+                                <Setter TargetName="cp" Property="TextBlock.Foreground" Value="White"/>
+                                <Setter TargetName="cp" Property="TextBlock.FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsChecked"   Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource IceBrush}"/>
+                                <Setter TargetName="cp" Property="TextBlock.Foreground" Value="{StaticResource SlateBrush}"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Section Label ── -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSoftBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <!-- ── Button Base ── -->
+        <Style x:Key="BtnBase" TargetType="Button">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- Apply Color (Blue accent) -->
+        <Style x:Key="ApplyBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="6"
+                                Background="{StaticResource AccentBlueBrush}"
+                                Padding="14,0" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background">
+                                    <Setter.Value>
+                                        <SolidColorBrush Color="{StaticResource AccentBlueHover}"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Random Colors (Soft blue-grey pastel) -->
+        <Style x:Key="RandomBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="6"
+                                Padding="16,0" SnapsToDevicePixels="True">
+                            <Border.Background>
+                                <SolidColorBrush Color="{StaticResource AccentSoftBlue}"/>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background">
+                                    <Setter.Value>
+                                        <SolidColorBrush Color="{StaticResource AccentSoftBlueHover}"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Reset View (Outline) -->
+        <Style x:Key="ResetBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="{StaticResource TextSoftBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="6"
+                                Background="White"
+                                BorderBrush="{StaticResource SilverBrush}"
+                                BorderThickness="1"
+                                Padding="14,0" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource IceBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Close (Pebble) -->
+        <Style x:Key="CloseBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="6"
+                                Background="{StaticResource PebbleBrush}"
+                                Padding="14,0" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource SilverBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- ===================== MAIN ===================== -->
+    <StackPanel Margin="16,14,16,14"
+                MouseLeftButtonDown="clear_color_selection"
+                Background="Transparent">
+
+        <!-- ===== Header ===== -->
+        <TextBlock Text="Generate Color"
+                   FontSize="16" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextMainBrush}"
+                   Margin="0,0,0,2"/>
+        <TextBlock Text="Override model color by Category &amp; Type"
+                   FontSize="10.5"
+                   Foreground="{StaticResource TextSoftBrush}"
+                   Margin="0,0,0,12"/>
+
+        <!-- ===== Section 1: Category (RadioButtons) ===== -->
+        <Border Background="White" CornerRadius="7"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="12,10" Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Text="CATEGORY" Style="{StaticResource SectionLabel}"/>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="cat_foundation" Content="Foundation"
+                                 GroupName="cat" Style="{StaticResource CatRadio}"
+                                 IsChecked="True" Checked="cat_changed"/>
+                    <RadioButton x:Name="cat_column" Content="Column"
+                                 GroupName="cat" Style="{StaticResource CatRadio}"
+                                 Checked="cat_changed"/>
+                    <RadioButton x:Name="cat_beam" Content="Beam"
+                                 GroupName="cat" Style="{StaticResource CatRadio}"
+                                 Checked="cat_changed"/>
+                    <RadioButton x:Name="cat_floor" Content="Floor"
+                                 GroupName="cat" Style="{StaticResource CatRadio}"
+                                 Checked="cat_changed"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Section 2: Type (Select All + CheckBox list) ===== -->
+        <Border Background="White" CornerRadius="7"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="12,10" Margin="0,0,0,8">
+            <StackPanel>
+                <!-- Header row: label + Select All -->
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="TYPE NAME"
+                               FontSize="10" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSoftBrush}"
+                               VerticalAlignment="Center"/>
+                    <CheckBox x:Name="chk_select_all"
+                              Grid.Column="1"
+                              Content="  Select All"
+                              FontSize="11" FontWeight="Medium"
+                              Foreground="{StaticResource SlateBrush}"
+                              VerticalAlignment="Center"
+                              Checked="select_all_changed"
+                              Unchecked="select_all_changed"/>
+                </Grid>
+
+                <!-- Type list -->
+                <Border Background="{StaticResource FogBrush}"
+                        CornerRadius="5"
+                        BorderBrush="{StaticResource SilverBrush}"
+                        BorderThickness="1"
+                        Padding="6,4"
+                        MaxHeight="140">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="pnl_types"/>
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Section 3: Color Palette ===== -->
+        <Border x:Name="ColorPaletteSection"
+                Background="White" CornerRadius="7"
+                BorderBrush="{StaticResource SilverBrush}" BorderThickness="1"
+                Padding="12,10" Margin="0,0,0,12">
+            <StackPanel>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="COLOR PALETTE"
+                               Style="{StaticResource SectionLabel}"
+                               Margin="0"/>
+                    <TextBlock x:Name="txt_selected_color"
+                               Grid.Column="1"
+                               Text=""
+                               FontSize="10" FontWeight="Medium"
+                               Foreground="{StaticResource SlateBrush}"
+                               VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- Color grid: 3×9 Pantone Colors of the Year -->
+                <Border Background="{StaticResource FogBrush}"
+                        CornerRadius="5"
+                        BorderBrush="{StaticResource SilverBrush}"
+                        BorderThickness="1"
+                        Padding="4,4">
+                    <UniformGrid x:Name="pnl_colors"
+                                 Rows="3" Columns="9"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Buttons: Close LEFT / Random + Reset + Apply RIGHT ===== -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Close"
+                    Style="{StaticResource CloseBtn}"
+                    Width="68"
+                    Click="btn_close_click"/>
+
+            <Button Grid.Column="2" Content="Reset"
+                    Style="{StaticResource ResetBtn}"
+                    Width="72"
+                    Click="btn_reset_click"/>
+            <Button Grid.Column="4" Content="Random Colors"
+                    Style="{StaticResource RandomBtn}"
+                    Width="118"
+                    Click="btn_random_click"/>
+            <Button x:Name="btn_apply" Grid.Column="6" Content="Apply Color"
+                    Style="{StaticResource ApplyBtn}"
+                    Width="110"
+                    IsEnabled="False"
+                    Click="btn_apply_click"/>
+        </Grid>
+    </StackPanel>
+</Window>
